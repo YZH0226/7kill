@@ -66,6 +66,10 @@ img{max-width:100%}
 
 /* 通用容器 */
 .wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto;position:relative;z-index:2}
+/* 禁掉横向溢出：装饰花色/浮动标签不再把整页撑出几像素，手机端不会左右晃动 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{max-width:100%}
 section{position:relative;padding:clamp(56px,8vw,108px) 0;scroll-margin-top:76px}
 
 /* 标题组 */
@@ -142,7 +146,7 @@ section{position:relative;padding:clamp(56px,8vw,108px) 0;scroll-margin-top:76px
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ---------------- 首屏 ---------------- */
-.hero{min-height:100svh;display:flex;align-items:center;
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;
   padding-top:calc(var(--nav-h) + 40px);padding-bottom:56px}
 .hero-in{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(24px,4vw,52px)}
 .hero-top{display:flex;align-items:center;gap:10px;width:min(320px,100%)}
@@ -682,6 +686,66 @@ section{position:relative;padding:clamp(56px,8vw,108px) 0;scroll-margin-top:76px
   .table--phone{--cw:24px;--fs:8.5px}
 }
 
+/* ---------------- 常规直屏手机（360~430 竖屏）专项 ---------------- */
+@media (max-width:720px){
+  /* 装饰与浮动标签收回可视区，左右不再被裁掉 */
+  .suit-fx.s1{left:0;font-size:clamp(26px,7vw,38px)}
+  .suit-fx.s2{right:0;bottom:12%;font-size:clamp(26px,7vw,38px)}
+  .hero-art .fc2{left:0}
+  .hero-art .fc3{left:0;bottom:24%}
+  /* 竖屏样机：机身比例贴近真机，内部元素放大，中间不再是一大片空白 */
+  .phone{width:min(280px,76vw);aspect-ratio:9/17.4;border-radius:34px;padding:8px}
+  .phone .scr{border-radius:27px}
+  .phone::before{top:14px;height:14px}
+  .table--phone{--cw:34px;--fs:10px;gap:7px;padding:10px 9px 30px}
+  .table--phone .seat{flex-basis:64px}
+  .table--phone .t-feed{font-size:8px;max-height:58px}
+  .table--phone .t-skills b{font-size:9px;padding:4px 7px}
+  .table--phone .t-acts b{font-size:10px;padding:7px 4px}
+  .table--phone::after{z-index:0;opacity:.07;font-size:40px}
+  /* 角色卡：技能单行被切字，改为两行省略 */
+  .ccard .sk{font-size:9px;line-height:1.35;height:auto;min-height:2.7em;white-space:normal;overflow:hidden;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;word-break:break-word}
+  /* 演示按钮变成整行大按钮，拇指好点 */
+  .demo-side{gap:10px}
+  .demo-side button{flex:1 1 0;min-height:42px;font-size:13px}
+  /* 分类、搜索等可点元素不小于 40px */
+  .chip{min-height:40px}
+  .search input{min-height:44px}
+  /* 开发者：窄屏下中英文换行，不再互相压字 */
+  .dev-row{gap:12px;padding:18px 20px}
+  .dev-role-cn{font-size:14.5px;line-height:1.35}
+  .dev-role-en,.dev-name-en{white-space:normal;font-size:9.5px;letter-spacing:.04em;line-height:1.35}
+  .dev-name-cn{font-size:17px}
+  /* 三套主题按钮压成一行，别拆成三排 */
+  .theme-tab{padding:8px 10px;font-size:11.5px;letter-spacing:.02em}
+  .theme-tab small{font-size:8.5px}
+  /* 首屏样机阴影收一收，避免左右被裁出黑边 */
+  .table--hero{box-shadow:0 3px 0 var(--line),0 26px 40px -34px rgba(35,40,48,.55)}
+}
+@media (max-width:420px){
+  .phone{width:min(262px,78vw)}
+  .table--phone{--cw:31px;--fs:9.5px}
+  .hero-art .float-chip{font-size:9.5px;padding:4px 8px}
+}
+/* 触屏设备：点按后不要留下 hover 位移与阴影 */
+@media (hover:none){
+  .ccard:hover{transform:none;box-shadow:var(--shadow)}
+  .ccard:hover .av{transform:none}
+  .demo-side button:hover{transform:none}
+  .theme-tab:hover{transform:none}
+}
+/* 横屏握持的手机（高度很矮）：首屏别再顶到整屏放大 */
+@media (orientation:landscape) and (max-height:540px){
+  .hero{min-height:auto;padding:calc(var(--nav-h) + 22px) 0 48px}
+  .hero h1{font-size:clamp(38px,8vw,60px)}
+  .hero-stats{margin-top:22px}
+  .hero-art{max-width:430px}
+  .table--hero{--cw:34px;--fs:10px}
+  .hero-art .float-chip{font-size:9.5px;padding:4px 9px}
+  section{padding:56px 0}
+}
+
 /* 减少动态效果 */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
@@ -1001,8 +1065,7 @@ section{position:relative;padding:clamp(56px,8vw,108px) 0;scroll-margin-top:76px
   <div class="wrap foot-in">
     <div class="brand"><img class="seal" src="app_icon.png" alt="七班杀应用图标">七班杀</div>
     <div class="txt">
-      <b>©七班杀 · 2026 All Rights Reserved</b><br>
-      江西师大附中 2023 级 7 班 · 仅供个人娱乐，非商业用途
+      <b>©七班杀 · 2026 All Rights Reserved</b>
     </div>
   </div>
 </footer>
